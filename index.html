@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Fire Sensi Master V2</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;background:#090909;
+ color:white;font-family:Arial,sans-serif;
+}
+.app{max-width:480px;margin:auto}
+header{
+ text-align:center;padding:22px;
+ background:linear-gradient(135deg,#300000,#e00020);
+ border-radius:15px;
+}
+header h1{margin:0}
+header p{color:#ffdada;font-size:12px}
+.panel{
+ background:#171717;border:1px solid #531818;
+ padding:17px;border-radius:13px;margin-top:17px;
+}
+h2{color:#ff3434;font-size:19px}
+label{display:block;margin:14px 0 7px}
+select,input{
+ width:100%;padding:13px;border-radius:8px;
+ background:#252525;color:white;
+ border:1px solid #555;font-size:15px;
+}
+button{
+ width:100%;padding:14px;margin-top:15px;
+ background:linear-gradient(90deg,#a00000,#ff2525);
+ border:0;border-radius:9px;
+ color:white;font-size:16px;font-weight:bold;
+}
+.item{
+ display:flex;justify-content:space-between;
+ padding:13px 5px;border-bottom:1px solid #333;
+}
+.item b{color:#ff4141}
+.result{display:none}
+.note{color:#aaa;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+<h1>🔥 SENSI MASTER V2</h1>
+<p>FREE FIRE SENSITIVITY GENERATOR</p>
+</header>
+
+<div class="panel">
+<h2>📱 SELECT YOUR MOBILE</h2>
+
+<label>১. Brand Select</label>
+<select id="brand" onchange="loadModels()">
+<option value="">Select Brand</option>
+<option>Redmi</option>
+<option>Samsung</option>
+<option>Vivo</option>
+<option>Oppo</option>
+<option>Realme</option>
+<option>Infinix</option>
+<option>Tecno</option>
+<option>OnePlus</option>
+<option>Poco</option>
+<option>Motorola</option>
+<option>iPhone</option>
+<option>Google Pixel</option>
+<option>Nokia</option>
+<option>Honor</option>
+<option>Huawei</option>
+<option>Asus</option>
+<option>Nothing</option>
+<option>Other</option>
+</select>
+
+<label>২. Search Your Model</label>
+<input id="search" placeholder="মডেলের নাম লিখে খুঁজুন..."
+oninput="loadModels()">
+
+<label>৩. Select Mobile Model</label>
+<select id="model">
+<option value="">আগে ব্র্যান্ড নির্বাচন করুন</option>
+</select>
+
+<label>৪. নিজের মডেল লিখুন (ঐচ্ছিক)</label>
+<input id="custom" placeholder="মডেল তালিকায় না থাকলে লিখুন">
+
+<label>৫. Select RAM</label>
+<select id="ram">
+<option value="">Select RAM</option>
+<option value="2">2 GB</option>
+<option value="3">3 GB</option>
+<option value="4">4 GB</option>
+<option value="6">6 GB</option>
+<option value="8">8 GB</option>
+<option value="12">12 GB</option>
+<option value="16">16 GB</option>
+<option value="24">24 GB</option>
+</select>
+
+<button onclick="generate()">⚡ GENERATE SENSI</button>
+</div>
+
+<div class="panel result" id="result">
+<h2>🎯 YOUR SENSI SETTINGS</h2>
+<p id="device" class="note"></p>
+<div id="values"></div>
+<button onclick="copySensi()">📋 COPY ALL SENSI</button>
+<button onclick="generate()">🔄 GENERATE AGAIN</button>
+<p class="note">
+সেটিংসগুলো পরীক্ষামূলক সাজেশন। Training Ground-এ
+পরীক্ষা করে নিজের ফোন অনুযায়ী পরিবর্তন করুন।
+</p>
+</div>
+
+</div>
+
+<script>
+const models={
+Redmi:[
+"Redmi Note 14","Redmi Note 14 Pro",
+"Redmi Note 14 Pro+","Redmi Note 13",
+"Redmi Note 13 Pro","Redmi Note 13 Pro+",
+"Redmi Note 12","Redmi Note 12 Pro",
+"Redmi Note 12 Pro+","Redmi Note 11",
+"Redmi Note 11 Pro","Redmi Note 10",
+"Redmi Note 10 Pro","Redmi 14C","Redmi 13C",
+"Redmi 13","Redmi 12","Redmi 12C",
+"Redmi 10","Redmi 9","Redmi 9A",
+"Redmi 9C","Redmi A1","Redmi A2",
+"Redmi A3","Redmi A3x","Redmi K40",
+"Redmi K50","Redmi K60","Redmi K70",
+"Redmi K80"
+],
+Samsung:[
+"Galaxy A05","Galaxy A05s","Galaxy A06",
+"Galaxy A10","Galaxy A12","Galaxy A13",
+"Galaxy A14","Galaxy A15","Galaxy A16",
+"Galaxy A20","Galaxy A21s","Galaxy A22",
+"Galaxy A23","Galaxy A24","Galaxy A25",
+"Galaxy A26","Galaxy A30","Galaxy A31",
+"Galaxy A32","Galaxy A33","Galaxy A34",
+"Galaxy A35","Galaxy A36","Galaxy A50",
+"Galaxy A51","Galaxy A52","Galaxy A53",
+"Galaxy A54","Galaxy A55","Galaxy A56",
+"Galaxy S20","Galaxy S21","Galaxy S22",
+"Galaxy S23","Galaxy S24","Galaxy S25",
+"Galaxy M12","Galaxy M13","Galaxy M14",
+"Galaxy M15","Galaxy M32","Galaxy M34",
+"Galaxy M35","Galaxy M51","Galaxy M55"
+],
+Vivo:[
+"Vivo Y03","Vivo Y11","Vivo Y12",
+"Vivo Y15","Vivo Y16","Vivo Y17",
+"Vivo Y17s","Vivo Y18","Vivo Y19s",
+"Vivo Y20","Vivo Y21","Vivo Y22",
+"Vivo Y27","Vivo Y28","Vivo Y30",
+"Vivo Y33s","Vivo Y35","Vivo Y36",
+"Vivo Y50","Vivo Y51","Vivo Y53",
+"Vivo Y56","Vivo Y75","Vivo Y100",
+"Vivo V20","Vivo V21","Vivo V23",
+"Vivo V25","Vivo V27","Vivo V29",
+"Vivo V30","Vivo V40","Vivo V50",
+"Vivo X60","Vivo X70","Vivo X80",
+"Vivo X90","Vivo X100","Vivo X200"
+],
+Oppo:[
+"OPPO A3x","OPPO A5","OPPO A12",
+"OPPO A15","OPPO A16","OPPO A17",
+"OPPO A18","OPPO A31","OPPO A38",
+"OPPO A40","OPPO A53","OPPO A54",
+"OPPO A57","OPPO A58","OPPO A60",
+"OPPO A74","OPPO A76","OPPO A78",
+"OPPO A79","OPPO A96","OPPO Reno 5",
+"OPPO Reno 6","OPPO Reno 7",
+"OPPO Reno 8","OPPO Reno 10",
+"OPPO Reno 11","OPPO Reno 12",
+"OPPO Reno 13","OPPO Find X5",
+"OPPO Find X6","OPPO Find X7"
+],
+Realme:[
+"Realme C11","Realme C21","Realme C25",
+"Realme C30","Realme C31","Realme C33",
+"Realme C35","Realme C51","Realme C53",
+"Realme C55","Realme C61","Realme C63",
+"Realme C65","Realme C67","Realme C75",
+"Realme 5","Realme 6","Realme 7",
+"Realme 8","Realme 9","Realme 10",
+"Realme 11","Realme 12","Realme 13",
+"Realme GT","Realme GT Neo 3",
+"Realme GT Neo 5","Realme GT 6"
+],
+Infinix:[
+"Hot 10","Hot 11","Hot 12","Hot 20",
+"Hot 30","Hot 40","Hot 50","Hot 50 Pro",
+"Hot 60","Smart 5","Smart 6","Smart 7",
+"Smart 8","Smart 9","Note 10","Note 11",
+"Note 12","Note 30","Note 40","Note 50",
+"Zero 20","Zero 30","Zero 40",
+"Pova 3","Pova 4","Pova 5","Pova 6",
+"Pova 7"
+],
+Tecno:[
+"Pop 5","Pop 7","Pop 8","Pop 9",
+"Spark 7","Spark 8","Spark 9","Spark 10",
+"Spark 20","Spark 30","Spark 40",
+"Pova 3","Pova 4","Pova 5","Pova 6",
+"Pova 7","Camon 18","Camon 19",
+"Camon 20","Camon 30","Camon 40",
+"Phantom X2","Phantom V Fold"
+],
+OnePlus:[
+"OnePlus 8","OnePlus 9","OnePlus 10",
+"OnePlus 11","OnePlus 12","OnePlus 13",
+"Nord","Nord 2","Nord 3","Nord 4",
+"Nord CE 2","Nord CE 3","Nord CE 4",
+"Nord CE 4 Lite"
+],
+Poco:[
+"POCO C3","POCO C31","POCO C40",
+"POCO C50","POCO C55","POCO C65",
+"POCO C75","POCO M2","POCO M3",
+"POCO M4","POCO M5","POCO M6",
+"POCO M6 Pro","POCO M7",
+"POCO X3","POCO X4","POCO X5",
+"POCO X6","POCO X7","POCO F3",
+"POCO F4","POCO F5","POCO F6","POCO F7"
+],
+Motorola:[
+"Moto E13","Moto E22","Moto E32",
+"Moto G04","Moto G14","Moto G24",
+"Moto G34","Moto G54","Moto G64",
+"Moto G84","Moto Edge 30","Moto Edge 40",
+"Moto Edge 50","Moto Edge 60"
+],
+iPhone:[
+"iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max",
+"iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max",
+"iPhone 13","iPhone 13 Pro","iPhone 13 Pro Max",
+"iPhone 14","iPhone 14 Pro","iPhone 14 Pro Max",
+"iPhone 15","iPhone 15 Pro","iPhone 15 Pro Max",
+"iPhone 16","iPhone 16 Pro","iPhone 16 Pro Max",
+"iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max"
+],
+"Google Pixel":[
+"Pixel 6","Pixel 6 Pro","Pixel 6a",
+"Pixel 7","Pixel 7 Pro","Pixel 7a",
+"Pixel 8","Pixel 8 Pro","Pixel 8a",
+"Pixel 9","Pixel 9 Pro","Pixel 9a",
+"Pixel 10","Pixel 10 Pro"
+],
+Nokia:[
+"Nokia C10","Nokia C12","Nokia C21",
+"Nokia C22","Nokia C32","Nokia G10",
+"Nokia G11","Nokia G20","Nokia G21",
+"Nokia G22","Nokia G42","Nokia G50",
+"Nokia X10","Nokia X20"
+],
+Honor:[
+"Honor X5","Honor X6","Honor X7",
+"Honor X8","Honor X9","Honor 70",
+"Honor 90","Honor 200","Honor Magic 5",
+"Honor Magic 6","Honor Magic 7"
+],
+Huawei:[
+"Nova 9","Nova 10","Nova 11","Nova 12",
+"Nova 13","P30","P40","P50","P60",
+"Mate 30","Mate 40","Mate 50","Mate 60"
+],
+Asus:[
+"ROG Phone 5","ROG Phone 6","ROG Phone 7",
+"ROG Phone 8","Zenfone 8","Zenfone 9",
+"Zenfone 10","Zenfone 11"
+],
+Nothing:[
+"Nothing Phone 1","Nothing Phone 2",
+"Nothing Phone 2a","Nothing Phone 2a Plus",
+"Nothing Phone 3","Nothing Phone 3a"
+],
+Other:["Other Android Phone"]
+};
+
+function loadModels(){
+ const brand=document.getElementById("brand").value;
+ const search=document.getElementById("search").value.toLowerCase();
+ const select=document.getElementById("model");
+ select.innerHTML='<option value="">-- Select Model --</option>';
+
+ (models[brand]||[]).filter(m=>m.toLowerCase().includes(search))
+ .forEach(m=>{
+  const o=document.createElement("option");
+  o.value=m;o.textContent=m;select.appendChild(o);
+ });
+}
+
+let currentText="";
+
+function hash(t){
+ let h=0;
+ for(let i=0;i<t.length;i++)
+ h=(h*31+t.charCodeAt(i))>>>0;
+ return h;
+}
+
+function generate(){
+ const brand=document.getElementById("brand").value;
+ const model=document.getElementById("model").value;
+ const custom=document.getElementById("custom").value.trim();
+ const ram=Number(document.getElementById("ram").value);
+
+ if(!brand){alert("Brand নির্বাচন করুন");return;}
+ if(!model&&!custom){alert("Model নির্বাচন করুন বা লিখুন");return;}
+ if(!ram){alert("RAM নির্বাচন করুন");return;}
+
+ const name=custom||model;
+ let seed=hash(brand+name+ram);
+
+ function rand(min,max){
+ seed=(seed*1664525+1013904223)>>>0;
+ return min+seed%(max-min+1);
+ }
+
+ const base={
+ 2:[180,175,165,150,85,145],
+ 3:[185,180,170,155,90,150],
+ 4:[190,185,175,165,100,155],
+ 6:[195,190,185,175,110,165],
+ 8:[198,195,190,180,115,170],
+ 12:[200,198,195,185,120,175],
+ 16:[200,200,195,190,125,180],
+ 24:[200,200,200,190,130,185]
+ };
+
+ const labels=["General","Red Dot","2X Scope",
+ "4X Scope","Sniper Scope","Free Look"];
+
+ const data=base[ram];
+ let html="";
+ currentText="FREE FIRE SENSI MASTER\n"+
+ brand+" "+name+"\nRAM: "+ram+"GB\n";
+
+ labels.forEach((label,i)=>{
+  let value=Math.min(200,data[i]+rand(0,Math.min(5,200-data[i])));
+  html+=`<div class="item"><span>${label}</span><b>${value}/200</b></div>`;
+  currentText+=label+": "+value+"/200\n";
+ });
+
+ const dpi=rand(400,520);
+ const fire=rand(45,60);
+
+ html+=`<div class="item"><span>DPI Suggestion</span><b>${dpi}</b></div>`;
+ html+=`<div class="item"><span>Fire Button</span><b>${fire}%</b></div>`;
+
+ currentText+="DPI: "+dpi+"\nFire Button: "+fire+"%\n";
+
+ document.getElementById("values").innerHTML=html;
+ document.getElementById("device").textContent=
+ brand+" | "+name+" | "+ram+"GB RAM";
+ document.getElementById("result").style.display="block";
+}
+
+function copySensi(){
+ if(!currentText)return;
+ navigator.clipboard.writeText(currentText)
+ .then(()=>alert("Sensi Copied!"))
+ .catch(()=>alert(currentText));
+}
+</script>
+</body>
+</html>
